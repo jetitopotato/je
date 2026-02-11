@@ -1,0 +1,79 @@
+@@ -0,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ILOVEU ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: black;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            font-size: 100px;
+            color: white;
+            letter-spacing: 10px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+            }
+            to {
+                text-shadow: 0 0 30px #ff99ac, 0 0 60px #ff99ac;
+            }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh); opacity: 1; }
+            100% { transform: translateY(110vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body onclick="playMusic()">
+
+    <audio id="bgMusic" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <h1>ILOVEU</h1>
+
+    <script>
+        function playMusic() {
+            document.getElementById("bgMusic").play();
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 30 + 20 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 200);
+    </script>
+
+</body>
+</html>
